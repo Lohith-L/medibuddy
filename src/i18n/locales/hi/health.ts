@@ -2,6 +2,7 @@
 const health = {
   "nav.more": "और",
   "nav.health": "स्वास्थ्य",
+  "nav.emergency": "आपातकाल",
   "nav.moreTitle": "और विकल्प",
   "health.demoBadge": "डेमो डेटा",
   "health.connectPrompt": "अपने असली कदम, नींद, हृदय गति और कैलोरी देखने के लिए कनेक्ट करें।",

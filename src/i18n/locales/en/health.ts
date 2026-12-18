@@ -2,6 +2,7 @@
 const health = {
   "nav.more": "More",
   "nav.health": "Health",
+  "nav.emergency": "Emergency",
   "nav.moreTitle": "More options",
   "health.demoBadge": "Demo data",
   "health.connectPrompt": "Connect to see your real steps, sleep, heart rate and calories.",

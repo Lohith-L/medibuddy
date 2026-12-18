@@ -36,6 +36,7 @@ interface AlertItem {
 const navKeys = [
   { key: "dashboard", icon: Home, path: "/dashboard" },
   { key: "myMedicines", icon: Pill, path: "/medicines" },
+  { key: "nav.emergency", icon: Siren, path: "/emergency-qr", emergency: true },
   { key: "nearbyPharmacies", icon: Store, path: "/pharmacies" },
   { key: "uploadPrescription", icon: Camera, path: "/upload" },
   { key: "healthData", icon: Activity, path: "/health" },
@@ -110,7 +111,7 @@ const DashboardLayout = ({ children }: Props) => {
   }, [care.loading, care.me, care.mode, location.pathname, navigate]);
 
   const both = care.isPatient && care.isCaregiver;
-  type SideItem = { key: string; icon: typeof Home; path: string; switchTo?: "patient" | "caregiver" };
+  type SideItem = { key: string; icon: typeof Home; path: string; switchTo?: "patient" | "caregiver"; emergency?: boolean };
   const sideNav: SideItem[] = care.mode === "caregiver"
     ? [...caregiverNavKeys, ...(both ? [{ key: "nav.switchToPatient", icon: Home, path: "/dashboard", switchTo: "patient" as const }] : [])]
     : both
@@ -234,7 +235,7 @@ const DashboardLayout = ({ children }: Props) => {
                   : "text-muted-foreground hover:bg-muted hover:text-foreground"
               }`}
             >
-              <item.icon className="w-5 h-5 shrink-0" />
+              <item.icon className={`w-5 h-5 shrink-0 ${item.emergency ? "text-destructive" : ""}`} />
               <span className="flex-1 text-left">{t(item.key)}</span>
               {item.path === "/care/alerts" && cgAlerts.unseen > 0 && (
                 <span className="min-w-[20px] h-5 px-1.5 rounded-full bg-destructive text-destructive-foreground text-[11px] font-bold flex items-center justify-center">

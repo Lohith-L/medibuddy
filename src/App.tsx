@@ -47,6 +47,8 @@ const AuthCallback = lazy(() => import("./pages/AuthCallback"));
 const NativeStart = lazy(() => import("./pages/NativeStart"));
 const Intro = lazy(() => import("./pages/Intro"));
 const Welcome = lazy(() => import("./pages/Welcome"));
+const EmergencyQR = lazy(() => import("./pages/EmergencyQR"));
+const EmergencyView = lazy(() => import("./pages/EmergencyView"));
 
 const isNative = Capacitor.isNativePlatform();
 
@@ -130,6 +132,7 @@ const AppRoutes = () => {
       <Route path="/health" element={<ProtectedRoute><Health /></ProtectedRoute>} />
       <Route path="/pharmacies" element={<ProtectedRoute><Pharmacies /></ProtectedRoute>} />
       <Route path="/alarm-settings" element={<ProtectedRoute><AlarmSettings /></ProtectedRoute>} />
+      <Route path="/emergency-qr" element={<ProtectedRoute><EmergencyQR /></ProtectedRoute>} />
       {/* Caregiver accounts */}
       <Route path="/choose-role" element={<ProtectedRoute><ChooseRole /></ProtectedRoute>} />
       <Route path="/caregivers" element={<ProtectedRoute><Caregivers /></ProtectedRoute>} />
@@ -145,7 +148,20 @@ const AppRoutes = () => {
   );
 };
 
-const App = () => (
+const App = () => {
+  if (typeof window !== "undefined" && window.location.pathname === "/emergency") {
+    return (
+      <MotionConfig reducedMotion={isNative ? "always" : "user"}>
+        <AppThemeProvider>
+          <Suspense fallback={<PageLoader />}>
+            <EmergencyView />
+          </Suspense>
+        </AppThemeProvider>
+      </MotionConfig>
+    );
+  }
+
+  return (
   // Honour the system "reduce motion" setting; in the app, skip movement
   // animations entirely (fades still run) to keep phones smooth.
   <MotionConfig reducedMotion={isNative ? "always" : "user"}>
@@ -175,6 +191,7 @@ const App = () => (
     </TooltipProvider>
   </QueryClientProvider>
   </MotionConfig>
-);
+  );
+};
 
 export default App;
